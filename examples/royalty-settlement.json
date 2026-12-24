@@ -1,0 +1,101 @@
+{
+  "protocol": "emitrun.royalty-split.v0-draft",
+  "job_id": "er_drone_gimbal_8p",
+  "passport_ref": "examples/quorum-passport.json",
+  "settled_at": "2026-12-24T16:47:00Z",
+  "currency": "EUR",
+  "gross_amount": 148.0,
+  "release_condition": "quorum_accepted",
+  "shares": [
+    {
+      "role": "maker_node",
+      "recipient_id": "node_printer_a",
+      "basis": "Produced p01, p02 (175 machine minutes)",
+      "pct": 19.0,
+      "amount": 28.12
+    },
+    {
+      "role": "maker_node",
+      "recipient_id": "node_printer_b",
+      "basis": "Produced p03, p06 (155 machine minutes)",
+      "pct": 17.0,
+      "amount": 25.16
+    },
+    {
+      "role": "maker_node",
+      "recipient_id": "node_printer_c",
+      "basis": "Produced p04, p05, p07 (160 machine minutes)",
+      "pct": 17.5,
+      "amount": 25.9
+    },
+    {
+      "role": "maker_node",
+      "recipient_id": "node_cnc_d",
+      "basis": "Machined p08 aluminium motor mount (170 machine minutes); assembled kit",
+      "pct": 20.5,
+      "amount": 30.34
+    },
+    {
+      "role": "designer",
+      "recipient_id": "designer_4c1e",
+      "basis": "Original designer of the drone gimbal (CC-BY-4.0)",
+      "pct": 8.0,
+      "amount": 11.84
+    },
+    {
+      "role": "quorum_verifier",
+      "recipient_id": "verifier_7a2",
+      "basis": "Independent photo and tolerance check, verdict accept",
+      "pct": 2.0,
+      "amount": 2.96
+    },
+    {
+      "role": "quorum_verifier",
+      "recipient_id": "verifier_c19",
+      "basis": "Peer fit and material check, verdict accept",
+      "pct": 2.0,
+      "amount": 2.96
+    },
+    {
+      "role": "quorum_verifier",
+      "recipient_id": "verifier_e55",
+      "basis": "Independent photo and dimension check, verdict accept",
+      "pct": 2.0,
+      "amount": 2.96
+    },
+    {
+      "role": "coordination_host",
+      "recipient_id": "host_2f8",
+      "basis": "Matched nodes near the buyer and coordinated handover",
+      "pct": 4.0,
+      "amount": 5.92
+    },
+    {
+      "role": "slicing_ai_tooling",
+      "recipient_id": "tooling_slicer",
+      "basis": "Slicing, CAM toolpaths and agent dispatch tooling",
+      "pct": 3.0,
+      "amount": 4.44
+    },
+    {
+      "role": "protocol_operations",
+      "recipient_id": "emitrun_protocol",
+      "basis": "Open protocol operations",
+      "pct": 5.0,
+      "amount": 7.4
+    }
+  ],
+  "totals": {
+    "pct": 100.0,
+    "amount": 148.0
+  },
+  "role_summary_pct": {
+    "maker_node": 74.0,
+    "designer": 8.0,
+    "quorum_verifier": 6.0,
+    "coordination_host": 4.0,
+    "slicing_ai_tooling": 3.0,
+    "protocol_operations": 5.0
+  },
+  "note": "Illustrative settlement released after the Job Passport was sealed as accepted. Splits are set per job in the protocol."
+}

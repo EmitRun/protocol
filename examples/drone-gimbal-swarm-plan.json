@@ -1,0 +1,153 @@
+{
+  "protocol": "emitrun.swarm-split.v0-draft",
+  "job_id": "er_drone_gimbal_8p",
+  "dispatch_ref": "examples/drone-gimbal-dispatch.json",
+  "created_at": "2026-12-24T10:16:30Z",
+  "parts_total": 11,
+  "grouping_rules": [
+    "Group by machine type: printed parts to home 3D printers, machined parts to the CNC shop.",
+    "Group printed parts by material so no node swaps filament mid-job.",
+    "Balance machine minutes so all nodes finish at roughly the same time.",
+    "Keep tight-tolerance parts (0.10-0.15 mm) on recently calibrated nodes."
+  ],
+  "nodes": [
+    {
+      "node_id": "node_printer_a",
+      "node_type": "home_3d_printer",
+      "process": "fdm_3d_print",
+      "machine": "FDM printer, 256 mm bed, 0.4 mm nozzle",
+      "materials": [
+        "PETG"
+      ],
+      "calibration": {
+        "record_sha256": "d2293d016e297aa687af20e78cbd493d776311d421604f0d042e399ea1d29b67",
+        "verified_at": "2026-12-20T09:00:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p01",
+          "part_name": "yaw-housing-top",
+          "quantity": 1,
+          "material": "PETG",
+          "estimated_machine_minutes": 95
+        },
+        {
+          "part_id": "p02",
+          "part_name": "yaw-housing-bottom",
+          "quantity": 1,
+          "material": "PETG",
+          "estimated_machine_minutes": 80
+        }
+      ],
+      "estimated_node_minutes": 175
+    },
+    {
+      "node_id": "node_printer_b",
+      "node_type": "home_3d_printer",
+      "process": "fdm_3d_print",
+      "machine": "FDM printer, 220 mm bed, 0.4 mm hardened nozzle",
+      "materials": [
+        "PETG-CF"
+      ],
+      "calibration": {
+        "record_sha256": "6150ffd73d455f35a39ffd22f45536b5afd80fd868d0665dd2d8b6445e62b9ed",
+        "verified_at": "2026-12-21T14:30:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p03",
+          "part_name": "roll-frame",
+          "quantity": 1,
+          "material": "PETG-CF",
+          "estimated_machine_minutes": 110
+        },
+        {
+          "part_id": "p06",
+          "part_name": "camera-plate",
+          "quantity": 1,
+          "material": "PETG-CF",
+          "estimated_machine_minutes": 45
+        }
+      ],
+      "estimated_node_minutes": 155
+    },
+    {
+      "node_id": "node_printer_c",
+      "node_type": "home_3d_printer",
+      "process": "fdm_3d_print",
+      "machine": "FDM printer, 256 mm bed, 0.6 mm nozzle",
+      "materials": [
+        "PETG-CF",
+        "TPU 95A"
+      ],
+      "calibration": {
+        "record_sha256": "3f47710a52b7035a2965f0cce6f68efd6549887d0d236c373f77fafb8c016d7a",
+        "verified_at": "2026-12-22T08:10:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p04",
+          "part_name": "pitch-arm-left",
+          "quantity": 1,
+          "material": "PETG-CF",
+          "estimated_machine_minutes": 60
+        },
+        {
+          "part_id": "p05",
+          "part_name": "pitch-arm-right",
+          "quantity": 1,
+          "material": "PETG-CF",
+          "estimated_machine_minutes": 60
+        },
+        {
+          "part_id": "p07",
+          "part_name": "cable-clip-set",
+          "quantity": 4,
+          "material": "TPU 95A",
+          "estimated_machine_minutes": 40
+        }
+      ],
+      "estimated_node_minutes": 160
+    },
+    {
+      "node_id": "node_cnc_d",
+      "node_type": "small_cnc_shop",
+      "process": "cnc_3_axis",
+      "machine": "3-axis CNC mill, 400 x 300 mm travel",
+      "materials": [
+        "Aluminium 6061-T6"
+      ],
+      "calibration": {
+        "record_sha256": "4e97922698a7fc285b72e75146451d6de2dd052af6f6abfb34e8b389f412a1ea",
+        "verified_at": "2026-12-19T11:45:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p08",
+          "part_name": "aluminium-motor-mount",
+          "quantity": 1,
+          "material": "Aluminium 6061-T6",
+          "estimated_machine_minutes": 170
+        }
+      ],
+      "estimated_node_minutes": 170
+    }
+  ],
+  "handover": {
+    "meeting_point": "verifier_node",
+    "assembly_required": true,
+    "assembly_node_id": "node_cnc_d",
+    "fit_checks": [
+      "Motor mount bolt pattern aligns with yaw-housing-bottom (p02).",
+      "Pitch arms (p04, p05) seat on roll-frame bearings (p03).",
+      "Camera plate (p06) clears cable clips (p07)."
+    ]
+  },
+  "schedule": {
+    "parallel_wall_clock_minutes": 175,
+    "sequential_total_minutes": 660,
+    "time_saved_pct": 73.5,
+    "note": "Instant estimate of machine time only; excludes shipping and handover."
+  },
+  "note": "4-node parallel split: 3 home 3D printers + 1 small 3-axis CNC mill."
+}
