@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/swarm-split.schema.json",
+  "title": "EmitRun Parallel Swarm Split",
+  "description": "Draft v0 plan that splits a multi-part assembly across several calibrated local nodes (home 3D printers and small CNC shops) that produce simultaneously.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "job_id",
+    "parts_total",
+    "nodes",
+    "schedule"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "emitrun.swarm-split.v0-draft"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^er_[a-z0-9_]{3,64}$"
+    },
+    "dispatch_ref": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+    },
+    "parts_total": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total part instances (quantities included)."
+    },
+    "grouping_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "How parts were grouped, e.g. by material, colour, tolerance, machine type."
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "node_type",
+          "process",
+          "assignments"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "pattern": "^node_[a-z0-9_]{1,32}$",
+            "description": "Pseudonymous node id."
+          },
+          "node_type": {
+            "enum": [
+              "home_3d_printer",
+              "small_cnc_shop"
+            ]
+          },
+          "process": {
+            "enum": [
+              "fdm_3d_print",
+              "sla_resin_3d_print",
+              "cnc_3_axis",
+              "cnc_5_axis"
+            ]
+          },
+          "machine": {
+            "type": "string",
+            "description": "Machine class, e.g. 'FDM printer, 256 mm bed' or '3-axis CNC mill'."
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "calibration": {
+            "type": "object",
+            "properties": {
+              "record_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Lowercase hex SHA-256 digest."
+              },
+              "verified_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+              }
+            },
+            "additionalProperties": false
+          },
+          "assignments": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "part_id",
+                "quantity"
+              ],
+              "properties": {
+                "part_id": {
+                  "type": "string",
+                  "pattern": "^p[0-9]{2,3}$"
+                },
+                "part_name": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "material": {
+                  "type": "string"
+                },
+                "estimated_machine_minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "estimated_node_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Sum of machine minutes for this node's assignments."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "handover": {
+      "type": "object",
+      "properties": {
+        "meeting_point": {
+          "enum": [
+            "assembly_node",
+            "verifier_node",
+            "coordination_host",
+            "buyer_pickup"
+          ]
+        },
+        "assembly_required": {
+          "type": "boolean"
+        },
+        "assembly_node_id": {
+          "type": "string"
+        },
+        "fit_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "schedule": {
+      "type": "object",
+      "required": [
+        "parallel_wall_clock_minutes",
+        "sequential_total_minutes"
+      ],
+      "properties": {
+        "parallel_wall_clock_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Slowest node, i.e. production time when all nodes run at once."
+        },
+        "sequential_total_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Sum of all node minutes, i.e. production time on a single machine."
+        },
+        "time_saved_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

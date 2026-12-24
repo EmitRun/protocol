@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/job-dispatch.schema.json",
+  "title": "EmitRun Job Dispatch (Agent Dispatch)",
+  "description": "Draft v0 Agent Dispatch: describes a 3D file (or multi-part archive), the recommended process, the proposed parallel node count and an instant cost estimate. Compatible with the Agent Dispatch JSON produced by emitrun.com. Not an order.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "status",
+    "source",
+    "plan",
+    "verification",
+    "royalties"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "emitrun.dispatch.v0-draft"
+    },
+    "status": {
+      "enum": [
+        "instant_estimate",
+        "ready_for_review"
+      ]
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^er_[a-z0-9_]{3,64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+    },
+    "submitted_by": {
+      "type": "object",
+      "required": [
+        "agent"
+      ],
+      "properties": {
+        "agent": {
+          "type": "string",
+          "description": "Agent or client that prepared the dispatch, e.g. claude, gemini, grok, web."
+        },
+        "channel": {
+          "enum": [
+            "agent",
+            "web",
+            "api",
+            "mcp"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "file_name",
+        "format"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "STL",
+            "STEP",
+            "STP",
+            "3MF",
+            "OBJ",
+            "ZIP"
+          ]
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hex SHA-256 digest."
+        },
+        "parts": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of 3D model parts in the file set."
+        },
+        "triangles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimated_volume_cm3": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bounding_box_mm": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "parts": {
+      "type": "array",
+      "description": "Optional per-part breakdown for multi-part assemblies.",
+      "items": {
+        "type": "object",
+        "required": [
+          "part_id",
+          "file_name",
+          "format",
+          "process"
+        ],
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "^p[0-9]{2,3}$"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "STL",
+              "STEP",
+              "STP",
+              "3MF",
+              "OBJ"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "process": {
+            "enum": [
+              "fdm_3d_print",
+              "sla_resin_3d_print",
+              "cnc_3_axis",
+              "cnc_5_axis"
+            ]
+          },
+          "material": {
+            "type": "string"
+          },
+          "tolerance_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Lowercase hex SHA-256 digest."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "process",
+        "parallel_swarm_nodes"
+      ],
+      "properties": {
+        "process": {
+          "type": "string",
+          "description": "Human-readable process label, e.g. 'Hybrid 3D + CNC'."
+        },
+        "reason": {
+          "type": "string"
+        },
+        "parallel_swarm_nodes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parts_per_node": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estimated_unit_cost_eur": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[low, high] instant estimate in EUR."
+        },
+        "estimated_maker_payout_eur": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[low, high] instant estimate in EUR."
+        },
+        "estimate_basis": {
+          "enum": [
+            "geometry",
+            "format and part count"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "description": "Coarse delivery preference only. Never include a street address in a dispatch.",
+      "properties": {
+        "region_hint": {
+          "type": "string",
+          "description": "Coarse area or 'buyer_local'."
+        },
+        "max_distance_km": {
+          "type": "number",
+          "minimum": 0
+        },
+        "handover": {
+          "enum": [
+            "pickup",
+            "local_courier",
+            "parcel"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "const": "decentralized_quorum"
+        },
+        "passport": {
+          "type": "string",
+          "default": "hashed_job_evidence"
+        },
+        "quorum_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_agreement": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "royalties": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "const": "automatic_value_chain_split"
+        },
+        "maker_nodes_pct_default": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "designer_pct_default": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "designer_id": {
+          "type": "string",
+          "description": "Pseudonymous designer id."
+        },
+        "design_license": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

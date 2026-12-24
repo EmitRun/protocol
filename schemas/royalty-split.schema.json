@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/royalty-split.schema.json",
+  "title": "EmitRun Value-Chain Royalty Split",
+  "description": "Draft v0 settlement that splits an accepted job's payment across maker nodes, the original designer, quorum verifiers and other contributors. Shares must total 100%.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "job_id",
+    "currency",
+    "gross_amount",
+    "shares",
+    "totals"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "emitrun.royalty-split.v0-draft"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^er_[a-z0-9_]{3,64}$"
+    },
+    "passport_ref": {
+      "type": "string"
+    },
+    "settled_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "gross_amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "release_condition": {
+      "enum": [
+        "quorum_accepted",
+        "manual_review"
+      ]
+    },
+    "shares": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "recipient_id",
+          "pct",
+          "amount"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "maker_node",
+              "designer",
+              "remixer",
+              "quorum_verifier",
+              "coordination_host",
+              "slicing_ai_tooling",
+              "protocol_operations"
+            ]
+          },
+          "recipient_id": {
+            "type": "string",
+            "description": "Pseudonymous recipient id."
+          },
+          "basis": {
+            "type": "string",
+            "description": "Why this share exists, e.g. 'produced p01, p02'."
+          },
+          "pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "pct",
+        "amount"
+      ],
+      "properties": {
+        "pct": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "role_summary_pct": {
+      "type": "object",
+      "description": "Optional totals per role.",
+      "propertyNames": {
+        "enum": [
+          "maker_node",
+          "designer",
+          "remixer",
+          "quorum_verifier",
+          "coordination_host",
+          "slicing_ai_tooling",
+          "protocol_operations"
+        ]
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

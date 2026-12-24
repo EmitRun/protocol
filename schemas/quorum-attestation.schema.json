@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/quorum-attestation.schema.json",
+  "title": "EmitRun Quorum Job Passport",
+  "description": "Draft v0 tamper-evident Job Passport: independent peer verifiers hash part photos, measurements and calibration records; the kit is accepted only when the quorum agrees.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "job_id",
+    "quorum_rule",
+    "attestations",
+    "result",
+    "passport"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "emitrun.quorum-passport.v0-draft"
+    },
+    "job_id": {
+      "type": "string",
+      "pattern": "^er_[a-z0-9_]{3,64}$"
+    },
+    "swarm_plan_ref": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+    },
+    "quorum_rule": {
+      "type": "object",
+      "required": [
+        "quorum_size",
+        "required_agreement"
+      ],
+      "properties": {
+        "quorum_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_agreement": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "independent_verifiers_required": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "part_id"
+        ],
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "^p[0-9]{2,3}$"
+          },
+          "part_name": {
+            "type": "string"
+          },
+          "produced_by_node": {
+            "type": "string"
+          },
+          "process": {
+            "enum": [
+              "fdm_3d_print",
+              "sla_resin_3d_print",
+              "cnc_3_axis",
+              "cnc_5_axis"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "attestations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "verifier_id",
+          "verifier_type",
+          "checked_at",
+          "evidence",
+          "checks",
+          "verdict",
+          "attestation_sha256"
+        ],
+        "properties": {
+          "verifier_id": {
+            "type": "string",
+            "pattern": "^verifier_[a-z0-9_]{1,32}$",
+            "description": "Pseudonymous peer verifier id."
+          },
+          "verifier_type": {
+            "enum": [
+              "peer_maker",
+              "independent_verifier",
+              "coordination_host",
+              "buyer"
+            ]
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+          },
+          "parts_checked": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^p[0-9]{2,3}$"
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "photos"
+            ],
+            "properties": {
+              "photos": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "photo_id",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "photo_id": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$",
+                      "description": "Lowercase hex SHA-256 digest."
+                    },
+                    "view": {
+                      "type": "string",
+                      "description": "e.g. top, side, caliper_reading, assembly_fit"
+                    },
+                    "captured_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "measurements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "part_id",
+                    "feature",
+                    "nominal_mm",
+                    "measured_mm",
+                    "tolerance_mm"
+                  ],
+                  "properties": {
+                    "part_id": {
+                      "type": "string",
+                      "pattern": "^p[0-9]{2,3}$"
+                    },
+                    "feature": {
+                      "type": "string"
+                    },
+                    "nominal_mm": {
+                      "type": "number"
+                    },
+                    "measured_mm": {
+                      "type": "number"
+                    },
+                    "tolerance_mm": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "within_tolerance": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "calibration_record_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Lowercase hex SHA-256 digest."
+              }
+            },
+            "additionalProperties": false
+          },
+          "checks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "check",
+                "result"
+              ],
+              "properties": {
+                "check": {
+                  "enum": [
+                    "visual_match",
+                    "dimensions",
+                    "surface_finish",
+                    "fit",
+                    "material",
+                    "quantity"
+                  ]
+                },
+                "result": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "not_applicable"
+                  ]
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "verdict": {
+            "enum": [
+              "accept",
+              "reject",
+              "flag"
+            ]
+          },
+          "attestation_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 over this verifier's canonical evidence and verdict."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "accept_votes",
+        "outcome"
+      ],
+      "properties": {
+        "accept_votes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reject_votes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "flag_votes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "reprint_or_remachine_required",
+            "pending"
+          ]
+        },
+        "payout_released": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "passport": {
+      "type": "object",
+      "required": [
+        "hash_algorithm",
+        "merkle_root_sha256"
+      ],
+      "properties": {
+        "hash_algorithm": {
+          "const": "sha256"
+        },
+        "merkle_root_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Root over all attestation hashes; changes if any evidence is altered."
+        },
+        "previous_passport_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "Lowercase hex SHA-256 digest."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sealed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+        },
+        "tamper_evident": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
