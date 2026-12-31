@@ -6,11 +6,17 @@ EmitRun is an open protocol that turns a 3D file (`STL`, `STEP` / `STP`, `3MF`, 
 
 The goal is simple: let everyday people with small home printers, and small independent machining shops, earn independently from their own machines, and let designers get paid every time their work is produced.
 
-> **Status:** early access, open protocol (draft `v0`). Nothing in this repository places an order, prints, or takes payment. Costs shown anywhere are *instant estimates*, not binding quotes.
+> **Status:** early access, open protocol **version 0.1 (draft)**. Nothing in this repository places an order, prints, or takes payment. Costs shown anywhere are *instant estimates*, not binding quotes.
 
 - Website: https://emitrun.com
 - Agent onboarding prompt: https://emitrun.com/agent-setup/prompt.md (copy in [`agent-setup/prompt.md`](agent-setup/prompt.md))
 - Machine-readable summary: https://emitrun.com/llms.txt
+
+## Current pilot: replacement-part requests
+
+Buyers can start from a photo, a written or spoken description, or a 3D file. See **[PILOT-REQUESTS.md](PILOT-REQUESTS.md)** for the current request lifecycle, maker offers and claims, printer capabilities, widening search, price estimates, safety refusals, MCP tools and privacy principles.
+
+The four standards below describe the broader, proposed production protocol. Swarm splitting, quorum verification and automatic settlement are not active in the pilot. Existing document identifiers remain `v0-draft`; these documents are unchanged in version 0.1.
 
 ## The four core open standards
 
@@ -44,7 +50,7 @@ Every accepted job splits payment automatically and transparently across the peo
 - Schema: [`schemas/royalty-split.schema.json`](schemas/royalty-split.schema.json)
 - Example: [`examples/royalty-settlement.json`](examples/royalty-settlement.json)
 
-## Job lifecycle
+## Proposed production lifecycle
 
 ```text
 3D file ──► Agent Dispatch ──► Parallel Swarm Split ──► production on local nodes
@@ -68,6 +74,8 @@ All four documents for one job share the same `job_id` (see the drone gimbal exa
 ```text
 .
 ├── README.md
+├── PILOT-REQUESTS.md          # current pilot request specification
+├── CHANGELOG.md
 ├── LICENSE
 ├── CONTRIBUTING.md
 ├── agent-setup/
