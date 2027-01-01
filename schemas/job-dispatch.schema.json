@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://emitrun.com/schemas/job-dispatch.schema.json",
   "title": "EmitRun Job Dispatch (Agent Dispatch)",
-  "description": "LIVE as an estimate document. Agent Dispatch describes one STL, 3MF or STEP file (up to 25 MB), the recommended process, the proposed parallel node count and an instant cost estimate in USD by default. Compatible with the Agent Dispatch JSON produced by the emitrun.com quote preview. ZIP is excluded; OBJ is planned for a later version. Not an order and not a production dispatch. Swarm node counts in the plan are draft proposals.",
+  "description": "SUPERSEDED but still accepted. v0 Agent Dispatch estimate document: one STL, 3MF or STEP file (up to 25 MB), recommended process, proposed parallel node count and an instant USD estimate. New instant-estimate payloads should use emitrun.dispatch.v0.1-draft. ZIP is excluded; OBJ is planned. Not an order and not a production dispatch.",
   "type": "object",
   "required": [
     "protocol",
