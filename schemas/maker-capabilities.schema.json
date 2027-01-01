@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/maker-capabilities.schema.json",
+  "title": "EmitRun Maker Capabilities",
+  "description": "DRAFT. Describes what one maker node can produce, using a coarse region and never an exact address. Not collected or published by the live site today. Live maker signup uses the intake form, which is a separate, simpler record.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "node_id",
+    "country",
+    "coarse_region",
+    "delivery_modes",
+    "printers",
+    "materials",
+    "tolerance_mm",
+    "lead_time_days",
+    "accepting_jobs",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "emitrun.maker-capabilities.v0-draft"
+    },
+    "node_id": {
+      "type": "string",
+      "pattern": "^node_[a-z0-9_]{1,32}$",
+      "description": "Pseudonymous maker node id."
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 country code."
+    },
+    "coarse_region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "City, postal prefix, or other coarse area. Never a street address."
+    },
+    "delivery_modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "pickup",
+          "delivery"
+        ]
+      }
+    },
+    "printers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "model",
+          "form_factor",
+          "process",
+          "build_volume_mm",
+          "enclosed"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "form_factor": {
+            "type": "string",
+            "minLength": 1,
+            "description": "e.g. desktop, enclosed desktop, benchtop mill."
+          },
+          "process": {
+            "enum": [
+              "fdm",
+              "msla",
+              "cnc",
+              "laser"
+            ]
+          },
+          "build_volume_mm": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "properties": {
+              "x": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "y": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "z": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "nozzle_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "FDM nozzle diameter in millimetres. Omit for processes that have no nozzle."
+          },
+          "enclosed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "colours",
+          "in_stock"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "in_stock": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tolerance_mm": {
+      "type": "object",
+      "required": [
+        "value",
+        "verified"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True only when the claimed tolerance has been independently checked. Self-reported claims must set verified to false."
+        }
+      },
+      "additionalProperties": false
+    },
+    "lead_time_days": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "accepting_jobs": {
+      "type": "boolean"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+    }
+  },
+  "additionalProperties": false
+}

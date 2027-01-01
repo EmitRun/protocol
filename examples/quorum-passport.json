@@ -1,7 +1,7 @@
 {
   "protocol": "emitrun.quorum-passport.v0-draft",
-  "job_id": "er_drone_gimbal_8p",
-  "swarm_plan_ref": "examples/drone-gimbal-swarm-plan.json",
+  "job_id": "er_desk_cable_kit_7p",
+  "swarm_plan_ref": "examples/desk-cable-kit-swarm-plan.json",
   "created_at": "2026-12-24T16:45:00Z",
   "quorum_rule": {
     "quorum_size": 3,
@@ -11,49 +11,43 @@
   "parts": [
     {
       "part_id": "p01",
-      "part_name": "yaw-housing-top",
+      "part_name": "cable-comb",
       "produced_by_node": "node_printer_a",
       "process": "fdm_3d_print"
     },
     {
       "part_id": "p02",
-      "part_name": "yaw-housing-bottom",
-      "produced_by_node": "node_printer_a",
+      "part_name": "under-desk-clip-set",
+      "produced_by_node": "node_printer_c",
       "process": "fdm_3d_print"
     },
     {
       "part_id": "p03",
-      "part_name": "roll-frame",
+      "part_name": "channel-left",
       "produced_by_node": "node_printer_b",
       "process": "fdm_3d_print"
     },
     {
       "part_id": "p04",
-      "part_name": "pitch-arm-left",
-      "produced_by_node": "node_printer_c",
+      "part_name": "channel-right",
+      "produced_by_node": "node_printer_b",
       "process": "fdm_3d_print"
     },
     {
       "part_id": "p05",
-      "part_name": "pitch-arm-right",
+      "part_name": "charger-strain-relief",
       "produced_by_node": "node_printer_c",
       "process": "fdm_3d_print"
     },
     {
       "part_id": "p06",
-      "part_name": "camera-plate",
-      "produced_by_node": "node_printer_b",
+      "part_name": "headphone-hook",
+      "produced_by_node": "node_printer_a",
       "process": "fdm_3d_print"
     },
     {
       "part_id": "p07",
-      "part_name": "cable-clip-set",
-      "produced_by_node": "node_printer_c",
-      "process": "fdm_3d_print"
-    },
-    {
-      "part_id": "p08",
-      "part_name": "aluminium-motor-mount",
+      "part_name": "aluminium-mount-plate",
       "produced_by_node": "node_cnc_d",
       "process": "cnc_3_axis"
     }
@@ -70,43 +64,42 @@
         "p04",
         "p05",
         "p06",
-        "p07",
-        "p08"
+        "p07"
       ],
       "evidence": {
         "photos": [
           {
             "photo_id": "v1-kit-overview",
-            "sha256": "5fca009c141fdc7fd0f33c3438fbe4fc67d12e9ff6b8e8b88a9a00b50e769532",
+            "sha256": "099a2ebb1289ed73feb34eb825ea9fc013dacd7484f358c12d9726f91ed48ab6",
             "view": "top",
             "captured_at": "2026-12-24T16:05:00Z"
           },
           {
             "photo_id": "v1-mount-caliper",
-            "sha256": "c0d645f4fe9894ee7a9438e7c355d1e7cb6eab223a6e65fb56ee4407cab16d6e",
+            "sha256": "209c04bc3e9ea1dd9f652ef740a569a4e4cd41c354a298d71bc90bd71fefccb4",
             "view": "caliper_reading",
             "captured_at": "2026-12-24T16:05:00Z"
           }
         ],
         "measurements": [
           {
-            "part_id": "p08",
-            "feature": "motor bolt circle diameter",
-            "nominal_mm": 25.0,
-            "measured_mm": 25.02,
-            "tolerance_mm": 0.05,
+            "part_id": "p07",
+            "feature": "mounting hole spacing",
+            "nominal_mm": 64.0,
+            "measured_mm": 64.04,
+            "tolerance_mm": 0.1,
             "within_tolerance": true
           },
           {
             "part_id": "p01",
-            "feature": "housing outer diameter",
-            "nominal_mm": 78.0,
-            "measured_mm": 78.1,
+            "feature": "cable slot width",
+            "nominal_mm": 6.0,
+            "measured_mm": 6.08,
             "tolerance_mm": 0.2,
             "within_tolerance": true
           }
         ],
-        "calibration_record_sha256": "4e97922698a7fc285b72e75146451d6de2dd052af6f6abfb34e8b389f412a1ea"
+        "calibration_record_sha256": "84a894b68ae575470950f8ad5d4af24b48a1794e936d40d273997e1d39cefcb7"
       },
       "checks": [
         {
@@ -121,11 +114,11 @@
         {
           "check": "quantity",
           "result": "pass",
-          "detail": "11 part instances present (8 part types, 4 cable clips)."
+          "detail": "10 part instances present (7 part types, 4 under-desk clips)."
         }
       ],
       "verdict": "accept",
-      "attestation_sha256": "41aa183f8e5266f5a87c3f6710a5a996de3afc1a794f4b32e9d08e3750fd4579"
+      "attestation_sha256": "e96dbd409ef2e2b571454eb84627c84fc27ad2c784cbee66bd02b37934936a30"
     },
     {
       "verifier_id": "verifier_c19",
@@ -138,49 +131,48 @@
         "p04",
         "p05",
         "p06",
-        "p07",
-        "p08"
+        "p07"
       ],
       "evidence": {
         "photos": [
           {
             "photo_id": "v2-assembly-fit",
-            "sha256": "fed34730dc8d2cce27118a567131b0676bde9362aa417b65e5601233b7901928",
+            "sha256": "57642482d20b2c5f7b36e1ba3bc811d50bca4141f9b7770e785cb0fe34cc2e66",
             "view": "assembly_fit",
             "captured_at": "2026-12-24T16:22:00Z"
           },
           {
-            "photo_id": "v2-pitch-arms-side",
-            "sha256": "77e071f53aaef3e4f9aa311ab9cb52c407adadd863dc9abcf2ec089228a2a0ff",
+            "photo_id": "v2-clips-side",
+            "sha256": "e5adfc0fdc2eca71f777c6354df5065b1e829f5f6aade314dac0376521b72019",
             "view": "side",
             "captured_at": "2026-12-24T16:22:00Z"
           }
         ],
         "measurements": [
           {
-            "part_id": "p04",
-            "feature": "arm bearing bore",
-            "nominal_mm": 22.0,
-            "measured_mm": 22.06,
-            "tolerance_mm": 0.15,
+            "part_id": "p03",
+            "feature": "channel inner width",
+            "nominal_mm": 18.0,
+            "measured_mm": 18.06,
+            "tolerance_mm": 0.2,
             "within_tolerance": true
           },
           {
-            "part_id": "p05",
-            "feature": "arm bearing bore",
-            "nominal_mm": 22.0,
-            "measured_mm": 21.95,
-            "tolerance_mm": 0.15,
+            "part_id": "p04",
+            "feature": "channel inner width",
+            "nominal_mm": 18.0,
+            "measured_mm": 17.94,
+            "tolerance_mm": 0.2,
             "within_tolerance": true
           }
         ],
-        "calibration_record_sha256": "6150ffd73d455f35a39ffd22f45536b5afd80fd868d0665dd2d8b6445e62b9ed"
+        "calibration_record_sha256": "a0e486b1da5e71f16e51132d4e45237b038c8054a35a70a9912c438fe32a1174"
       },
       "checks": [
         {
           "check": "fit",
           "result": "pass",
-          "detail": "Pitch arms seat on roll-frame bearings without play."
+          "detail": "Channel halves seat on the mount plate without rocking."
         },
         {
           "check": "surface_finish",
@@ -189,11 +181,11 @@
         {
           "check": "material",
           "result": "pass",
-          "detail": "PETG-CF and 6061-T6 match the dispatch."
+          "detail": "PETG, TPU 95A and 6061-T6 match the dispatch."
         }
       ],
       "verdict": "accept",
-      "attestation_sha256": "de13d1699faaeb15fda61c86fd44558159d0d0d8e91102c62d11f7d83308904d"
+      "attestation_sha256": "9656acc97c641727dcc591e6ff1612015ab7ead7a69a2aa8f1a1fe439b1749a5"
     },
     {
       "verifier_id": "verifier_e55",
@@ -206,20 +198,19 @@
         "p04",
         "p05",
         "p06",
-        "p07",
-        "p08"
+        "p07"
       ],
       "evidence": {
         "photos": [
           {
             "photo_id": "v3-kit-underside",
-            "sha256": "c00084a436940071fc94fbdd1fcd09a5130ce96da56d731e1a94d1b00f9eb4b8",
+            "sha256": "8f4b4827be8557c42c696d20c7edcf6ef14f0af527ddaf989871e7d844745759",
             "view": "bottom",
             "captured_at": "2026-12-24T16:40:00Z"
           },
           {
-            "photo_id": "v3-cable-clips",
-            "sha256": "34406fd22bf9d19156dbadc60d540238c2e312520d96aa1fe5c55d046cbfe26c",
+            "photo_id": "v3-strain-relief",
+            "sha256": "8c1b8cb87da791926416e320e34f055a2c733cc54df52a7f789530cfbc37ffe2",
             "view": "detail",
             "captured_at": "2026-12-24T16:40:00Z"
           }
@@ -227,22 +218,22 @@
         "measurements": [
           {
             "part_id": "p06",
-            "feature": "camera plate slot width",
-            "nominal_mm": 3.0,
-            "measured_mm": 3.04,
-            "tolerance_mm": 0.1,
+            "feature": "hook opening",
+            "nominal_mm": 22.0,
+            "measured_mm": 22.1,
+            "tolerance_mm": 0.2,
             "within_tolerance": true
           },
           {
-            "part_id": "p02",
-            "feature": "mounting hole spacing",
-            "nominal_mm": 30.5,
-            "measured_mm": 30.52,
-            "tolerance_mm": 0.2,
+            "part_id": "p05",
+            "feature": "cable bore",
+            "nominal_mm": 5.5,
+            "measured_mm": 5.52,
+            "tolerance_mm": 0.3,
             "within_tolerance": true
           }
         ],
-        "calibration_record_sha256": "3f47710a52b7035a2965f0cce6f68efd6549887d0d236c373f77fafb8c016d7a"
+        "calibration_record_sha256": "f5abcc3417068dbc13ff0be5c6b286c65b7b94b7dbb547b75e501370a26637c0"
       },
       "checks": [
         {
@@ -259,7 +250,7 @@
         }
       ],
       "verdict": "accept",
-      "attestation_sha256": "65a134d3b2ea6f3d183c2d1cd12305f48758ffa3f59927b7748bf776bb4175ad"
+      "attestation_sha256": "0c78ae649cfe31b2ef2412a922b0c9dae02c3d2fd196895f908ae41758ed3271"
     }
   ],
   "result": {
@@ -267,14 +258,14 @@
     "reject_votes": 0,
     "flag_votes": 0,
     "outcome": "accepted",
-    "payout_released": true
+    "payout_released": false
   },
   "passport": {
     "hash_algorithm": "sha256",
-    "merkle_root_sha256": "6a109fe23644041c7807c8e1321e90cab643bf2b1be089c8bb5dd4170e0b86c0",
+    "merkle_root_sha256": "7c60c6565956960d53d9405d9cf80388faba64acca2eefe39195328a3fd49dea",
     "previous_passport_sha256": null,
     "sealed_at": "2026-12-24T16:46:10Z",
     "tamper_evident": true
   },
-  "note": "Illustrative passport. Photo hashes are demo values derived from photo ids, not real images."
+  "note": "DRAFT illustrative passport. Hashes prove record integrity, not physical quality. Photo hashes are demo values derived from photo ids, not real images. Quorum attestation and payouts are not live."
 }

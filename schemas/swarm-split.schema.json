@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://emitrun.com/schemas/swarm-split.schema.json",
   "title": "EmitRun Parallel Swarm Split",
-  "description": "Draft v0 plan that splits a multi-part assembly across several calibrated local nodes (home 3D printers and small CNC shops) that produce simultaneously.",
+  "description": "DRAFT. Plan that splits a multi-part assembly across several calibrated local nodes (home 3D printers and small CNC shops) that produce simultaneously. Swarm splitting is not active in the pilot and does not dispatch production jobs.",
   "type": "object",
   "required": [
     "protocol",

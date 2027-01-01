@@ -1,0 +1,66 @@
+{
+  "schema_version": "emitrun.maker-capabilities.v0-draft",
+  "node_id": "node_printer_a",
+  "country": "US",
+  "coarse_region": "Portland metro, postal prefix 972",
+  "delivery_modes": [
+    "pickup",
+    "delivery"
+  ],
+  "printers": [
+    {
+      "model": "Bambu Lab P1S",
+      "form_factor": "enclosed desktop",
+      "process": "fdm",
+      "build_volume_mm": {
+        "x": 256,
+        "y": 256,
+        "z": 256
+      },
+      "nozzle_mm": 0.4,
+      "enclosed": true
+    },
+    {
+      "model": "Elegoo Mars 5 Ultra",
+      "form_factor": "desktop resin",
+      "process": "msla",
+      "build_volume_mm": {
+        "x": 153,
+        "y": 77,
+        "z": 165
+      },
+      "enclosed": true
+    }
+  ],
+  "materials": [
+    {
+      "type": "PETG",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "in_stock": true
+    },
+    {
+      "type": "TPU 95A",
+      "colours": [
+        "black"
+      ],
+      "in_stock": true
+    },
+    {
+      "type": "standard resin",
+      "colours": [
+        "grey"
+      ],
+      "in_stock": false
+    }
+  ],
+  "tolerance_mm": {
+    "value": 0.2,
+    "verified": false
+  },
+  "lead_time_days": 2,
+  "accepting_jobs": true,
+  "updated_at": "2026-12-31T18:00:00Z"
+}

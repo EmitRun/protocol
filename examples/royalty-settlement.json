@@ -1,44 +1,44 @@
 {
   "protocol": "emitrun.royalty-split.v0-draft",
-  "job_id": "er_drone_gimbal_8p",
+  "job_id": "er_desk_cable_kit_7p",
   "passport_ref": "examples/quorum-passport.json",
   "settled_at": "2026-12-24T16:47:00Z",
-  "currency": "EUR",
+  "currency": "USD",
   "gross_amount": 148.0,
   "release_condition": "quorum_accepted",
   "shares": [
     {
       "role": "maker_node",
       "recipient_id": "node_printer_a",
-      "basis": "Produced p01, p02 (175 machine minutes)",
+      "basis": "Produced p01, p06 (95 machine minutes)",
       "pct": 19.0,
       "amount": 28.12
     },
     {
       "role": "maker_node",
       "recipient_id": "node_printer_b",
-      "basis": "Produced p03, p06 (155 machine minutes)",
+      "basis": "Produced p03, p04 (100 machine minutes)",
       "pct": 17.0,
       "amount": 25.16
     },
     {
       "role": "maker_node",
       "recipient_id": "node_printer_c",
-      "basis": "Produced p04, p05, p07 (160 machine minutes)",
+      "basis": "Produced p02, p05 (83 machine minutes)",
       "pct": 17.5,
       "amount": 25.9
     },
     {
       "role": "maker_node",
       "recipient_id": "node_cnc_d",
-      "basis": "Machined p08 aluminium motor mount (170 machine minutes); assembled kit",
+      "basis": "Machined p07 aluminium mount plate (90 machine minutes)",
       "pct": 20.5,
       "amount": 30.34
     },
     {
       "role": "designer",
       "recipient_id": "designer_4c1e",
-      "basis": "Original designer of the drone gimbal (CC-BY-4.0)",
+      "basis": "Original designer of the desk cable-management kit (CC-BY-4.0)",
       "pct": 8.0,
       "amount": 11.84
     },
@@ -97,5 +97,5 @@
     "slicing_ai_tooling": 3.0,
     "protocol_operations": 5.0
   },
-  "note": "Illustrative settlement released after the Job Passport was sealed as accepted. Splits are set per job in the protocol."
+  "note": "DRAFT illustrative settlement. Automatic royalty settlement and payouts are not live. The live platform fee is a percentage; no fee number is published. Splits here are protocol-design illustrations, not a live payout."
 }
