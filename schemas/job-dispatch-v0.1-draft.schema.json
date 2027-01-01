@@ -1,0 +1,767 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/job-dispatch-v0.1-draft.schema.json",
+  "title": "EmitRun Job Dispatch v0.1-draft (instant estimate)",
+  "description": "DRAFT. Instant-estimate payload for one STL, 3MF or STEP file. Not an order and not a production dispatch. Unknown values are null, never 0 used as a stand-in. The earlier emitrun.dispatch.v0-draft document remains accepted and is superseded by this draft.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "status",
+    "source",
+    "print_profile",
+    "estimate_method",
+    "material",
+    "printability",
+    "plan",
+    "printer_fit",
+    "note"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "emitrun.dispatch.v0.1-draft"
+    },
+    "status": {
+      "enum": [
+        "instant_estimate",
+        "ready_for_review"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "file_name",
+        "format",
+        "size_bytes",
+        "sha256",
+        "parts",
+        "triangles",
+        "size_mm",
+        "estimated_volume_cm3",
+        "estimated_grams",
+        "repaired",
+        "watertight",
+        "open_edges"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "STL",
+            "STEP",
+            "STP",
+            "3MF"
+          ],
+          "description": "Site intake accepts STL, 3MF and STEP only. ZIP is excluded. OBJ is planned."
+        },
+        "size_bytes": {
+          "$ref": "#/$defs/nullableByteSize"
+        },
+        "sha256": {
+          "$ref": "#/$defs/nullableSha256"
+        },
+        "parts": {
+          "$ref": "#/$defs/nullablePositiveInt"
+        },
+        "triangles": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "size_mm": {
+          "$ref": "#/$defs/nullableXyz"
+        },
+        "estimated_volume_cm3": {
+          "$ref": "#/$defs/nullableNonNegNumber"
+        },
+        "estimated_grams": {
+          "description": "Whole grams. Null when unknown. Do not use 0 to mean unknown.",
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "repaired": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "watertight": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "open_edges": {
+          "description": "Measured open-edge count. 0 means none found. Null means unknown.",
+          "$ref": "#/$defs/nullableNonNegInt"
+        }
+      },
+      "additionalProperties": false
+    },
+    "print_profile": {
+      "type": "object",
+      "required": [
+        "nozzle_mm",
+        "layer_height_mm",
+        "walls",
+        "infill_pct",
+        "infill_pattern",
+        "density_g_cm3"
+      ],
+      "properties": {
+        "nozzle_mm": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "layer_height_mm": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "walls": {
+          "$ref": "#/$defs/nullablePositiveInt"
+        },
+        "infill_pct": {
+          "$ref": "#/$defs/nullablePct"
+        },
+        "infill_pattern": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "density_g_cm3": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        }
+      },
+      "additionalProperties": false
+    },
+    "estimate_method": {
+      "enum": [
+        "heuristic",
+        "slicer"
+      ]
+    },
+    "material": {
+      "type": "object",
+      "required": [
+        "material",
+        "layer_height_mm",
+        "infill_pct",
+        "color_constraint",
+        "color"
+      ],
+      "properties": {
+        "material": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "layer_height_mm": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "infill_pct": {
+          "$ref": "#/$defs/nullablePct"
+        },
+        "color_constraint": {
+          "enum": [
+            "any",
+            "specific"
+          ]
+        },
+        "color": {
+          "description": "Required to be a colour name when color_constraint is specific. Null when any colour is acceptable or the colour is unknown.",
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "color_constraint": {
+                "const": "any"
+              }
+            },
+            "required": [
+              "color_constraint"
+            ]
+          },
+          "then": {
+            "properties": {
+              "color": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "color_constraint": {
+                "const": "specific"
+              }
+            },
+            "required": [
+              "color_constraint"
+            ]
+          },
+          "then": {
+            "properties": {
+              "color": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "printability": {
+      "type": "object",
+      "required": [
+        "supports_likely",
+        "overhang_area_pct",
+        "min_wall_thickness_mm",
+        "suggested_orientation"
+      ],
+      "properties": {
+        "supports_likely": {
+          "$ref": "#/$defs/nullableBooleanWithReason"
+        },
+        "overhang_area_pct": {
+          "$ref": "#/$defs/nullablePctWithReason"
+        },
+        "min_wall_thickness_mm": {
+          "$ref": "#/$defs/nullablePositiveNumberWithReason"
+        },
+        "suggested_orientation": {
+          "$ref": "#/$defs/nullableStringWithReason"
+        }
+      },
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "process",
+        "currency",
+        "estimated_unit_cost_usd",
+        "platform_fee_pct",
+        "platform_fee_status",
+        "shipping_estimate_usd",
+        "shipping_status",
+        "estimated_maker_payout_usd"
+      ],
+      "properties": {
+        "process": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "const": "USD"
+        },
+        "estimated_unit_cost_usd": {
+          "$ref": "#/$defs/nullableUsdRange"
+        },
+        "platform_fee_pct": {
+          "description": "Platform fee percentage when published. Null while unset. Never 0 as a stand-in for unknown. No fee number is published today.",
+          "$ref": "#/$defs/nullablePct"
+        },
+        "platform_fee_status": {
+          "enum": [
+            "not_set",
+            "set"
+          ]
+        },
+        "shipping_estimate_usd": {
+          "$ref": "#/$defs/nullableNonNegNumber"
+        },
+        "shipping_status": {
+          "enum": [
+            "not_set",
+            "estimated",
+            "not_applicable"
+          ]
+        },
+        "estimated_maker_payout_usd": {
+          "$ref": "#/$defs/nullableUsdRange"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "platform_fee_status": {
+                "const": "not_set"
+              }
+            },
+            "required": [
+              "platform_fee_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "platform_fee_pct": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "platform_fee_status": {
+                "const": "set"
+              }
+            },
+            "required": [
+              "platform_fee_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "platform_fee_pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shipping_status": {
+                "enum": [
+                  "not_set",
+                  "not_applicable"
+                ]
+              }
+            },
+            "required": [
+              "shipping_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "shipping_estimate_usd": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shipping_status": {
+                "const": "estimated"
+              }
+            },
+            "required": [
+              "shipping_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "shipping_estimate_usd": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "printer_fit": {
+      "type": "object",
+      "required": [
+        "required_envelope_mm",
+        "fits_count",
+        "total_checked",
+        "smallest_class",
+        "compatible_ids",
+        "not_fitting",
+        "full_list_url"
+      ],
+      "properties": {
+        "required_envelope_mm": {
+          "$ref": "#/$defs/nullableXyz"
+        },
+        "fits_count": {
+          "description": "How many checked printers fit. Null when fit was not checked. 0 means none fit.",
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "total_checked": {
+          "$ref": "#/$defs/nullableNonNegInt"
+        },
+        "smallest_class": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "compatible_ids": {
+          "description": "Canonical printer slugs, e.g. creality_k1c. Null when fit was not checked.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/printerSlug"
+              }
+            }
+          ]
+        },
+        "not_fitting": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "reason"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/printerSlug"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "full_list_url": {
+          "$ref": "#/$defs/nullableUri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resin_option": {
+      "type": "object",
+      "description": "Optional resin alternative. Omit when resin is not offered for this file.",
+      "required": [
+        "process",
+        "material",
+        "estimated_unit_cost_usd",
+        "reason"
+      ],
+      "properties": {
+        "process": {
+          "type": "string",
+          "minLength": 1
+        },
+        "material": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "estimated_unit_cost_usd": {
+          "$ref": "#/$defs/nullableUsdRange"
+        },
+        "reason": {
+          "$ref": "#/$defs/nullableString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nullableBoolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nullableUri": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "uri"
+        }
+      ]
+    },
+    "nullableSha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      ]
+    },
+    "nullableByteSize": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 26214400
+        }
+      ]
+    },
+    "nullableNonNegInt": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ]
+    },
+    "nullablePositiveInt": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ]
+    },
+    "nullableNonNegNumber": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ]
+    },
+    "nullablePositiveNumber": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      ]
+    },
+    "nullablePct": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "nullableUsdRange": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min, max] USD instant estimate."
+        }
+      ]
+    },
+    "xyz": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "y": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "z": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "nullableXyz": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/xyz"
+        }
+      ]
+    },
+    "printerSlug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Canonical printer slug, e.g. creality_k1c."
+    },
+    "reasonWhenNull": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nullableBooleanWithReason": {
+      "type": "object",
+      "required": [
+        "value",
+        "reason"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/nullableBoolean"
+        },
+        "reason": {
+          "$ref": "#/$defs/reasonWhenNull"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "nullablePctWithReason": {
+      "type": "object",
+      "required": [
+        "value",
+        "reason"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/nullablePct"
+        },
+        "reason": {
+          "$ref": "#/$defs/reasonWhenNull"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "nullablePositiveNumberWithReason": {
+      "type": "object",
+      "required": [
+        "value",
+        "reason"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/nullablePositiveNumber"
+        },
+        "reason": {
+          "$ref": "#/$defs/reasonWhenNull"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "nullableStringWithReason": {
+      "type": "object",
+      "required": [
+        "value",
+        "reason"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reason": {
+          "$ref": "#/$defs/reasonWhenNull"
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

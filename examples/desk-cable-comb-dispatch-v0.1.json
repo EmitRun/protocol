@@ -1,0 +1,101 @@
+{
+  "protocol": "emitrun.dispatch.v0.1-draft",
+  "status": "instant_estimate",
+  "source": {
+    "file_name": "desk-cable-comb.stl",
+    "format": "STL",
+    "size_bytes": 184320,
+    "sha256": "d49850255e82025e6ae0420522a4048d06dda6813a0444e3d2a8036d30bd6097",
+    "parts": 1,
+    "triangles": 6240,
+    "size_mm": {
+      "x": 120,
+      "y": 24,
+      "z": 12
+    },
+    "estimated_volume_cm3": 18.4,
+    "estimated_grams": 16,
+    "repaired": false,
+    "watertight": true,
+    "open_edges": 0
+  },
+  "print_profile": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "infill_pct": 20,
+    "infill_pattern": "gyroid",
+    "density_g_cm3": 1.27
+  },
+  "estimate_method": "heuristic",
+  "material": {
+    "material": "PLA",
+    "layer_height_mm": 0.2,
+    "infill_pct": 20,
+    "color_constraint": "any",
+    "color": null
+  },
+  "printability": {
+    "supports_likely": {
+      "value": false,
+      "reason": null
+    },
+    "overhang_area_pct": {
+      "value": 6.5,
+      "reason": null
+    },
+    "min_wall_thickness_mm": {
+      "value": 1.6,
+      "reason": null
+    },
+    "suggested_orientation": {
+      "value": "flat_on_bed",
+      "reason": null
+    }
+  },
+  "plan": {
+    "process": "FDM 3D Print",
+    "currency": "USD",
+    "estimated_unit_cost_usd": [
+      29,
+      36
+    ],
+    "platform_fee_pct": null,
+    "platform_fee_status": "not_set",
+    "shipping_estimate_usd": null,
+    "shipping_status": "not_set",
+    "estimated_maker_payout_usd": [
+      29,
+      36
+    ]
+  },
+  "printer_fit": {
+    "required_envelope_mm": {
+      "x": 120,
+      "y": 24,
+      "z": 12
+    },
+    "fits_count": 5,
+    "total_checked": 5,
+    "smallest_class": "180 mm desktop",
+    "compatible_ids": [
+      "bambu_a1_mini",
+      "bambu_p1s",
+      "creality_k1c",
+      "prusa_mk4s",
+      "prusa_mini"
+    ],
+    "not_fitting": [],
+    "full_list_url": "https://emitrun.com/printers"
+  },
+  "resin_option": {
+    "process": "SLA Resin 3D Print",
+    "material": "standard resin",
+    "estimated_unit_cost_usd": [
+      34,
+      48
+    ],
+    "reason": "Optional finer-detail alternative. Instant estimate only."
+  },
+  "note": "DRAFT instant estimate. Not a binding quote, an order, or a production dispatch. Unknown values are null. Platform fee percentage is not published."
+}

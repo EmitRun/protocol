@@ -13,6 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const pairs = [
   ["schemas/job-dispatch.schema.json", "examples/desk-cable-kit-dispatch.json"],
+  ["schemas/job-dispatch-v0.1-draft.schema.json", "examples/desk-cable-comb-dispatch-v0.1.json"],
   ["schemas/swarm-split.schema.json", "examples/desk-cable-kit-swarm-plan.json"],
   ["schemas/quorum-attestation.schema.json", "examples/quorum-passport.json"],
   ["schemas/royalty-split.schema.json", "examples/royalty-settlement.json"],

@@ -20,7 +20,7 @@ The goal is simple: let everyday people with small home printers, and small inde
 | In-browser quote preview | **LIVE** | Drop one STL, 3MF, or STEP file (up to 25 MB). Estimates in USD by default. |
 | Buyer and maker intake forms | **LIVE** | https://emitrun.com/#intake. A request is unpaid during the pilot. |
 | Remote MCP server | **LIVE** | `https://emitrun.com/mcp`: `search_parts`, `get_estimate`, `search_printers`, `request_part`, `check_request_status`, `cancel_request`. |
-| Agent Dispatch JSON | **LIVE** as an estimate document | The quote preview can copy dispatch JSON. It is not an order. |
+| Agent Dispatch JSON | **LIVE** as an estimate document | The quote preview can copy dispatch JSON. It is not an order. v0.1-draft is the current draft shape; v0-draft is superseded but still accepted. |
 | Swarm split | **DRAFT** | Parallel production across nodes is protocol design. |
 | Quorum attestation | **DRAFT** | Peer photo checks and Job Passports are not active in the pilot. |
 | Royalty settlement | **DRAFT** | Automatic value-chain splits are not live. |
@@ -55,13 +55,20 @@ Prohibited parts follow the [Early-Access Pilot Terms](https://emitrun.com/terms
 
 ## The four core open standards
 
-### 1. Agent Dispatch — LIVE as an estimate document
+### 1. Agent Dispatch — LIVE as an estimate document; v0.1-draft schema is DRAFT
 
-AI agents such as Claude, Gemini, Grok, Cursor and MCP clients can take a user's 3D file and prepare an **Agent Dispatch**: a small JSON document that describes the file, the recommended process, how many parallel machines are proposed, and an instant cost estimate.
+AI agents such as Claude, Gemini, Grok, Cursor and MCP clients can take a user's 3D file and prepare an **Agent Dispatch**: a JSON document that describes the file and an instant cost estimate.
 
-Agents follow the onboarding prompt at [`agent-setup/prompt.md`](agent-setup/prompt.md). The website's drag-and-drop quote zone builds the same dispatch in the browser and offers a **Copy Agent Dispatch JSON** button.
+Agents follow the onboarding prompt at [`agent-setup/prompt.md`](agent-setup/prompt.md). The website's drag-and-drop quote zone builds a dispatch in the browser and offers a **Copy Agent Dispatch JSON** button.
 
-This document is an instant estimate. It is not an order, and it does not dispatch production.
+This document is an instant estimate. It is not an order, and it does not dispatch production. Unknown numeric or boolean values are `null`, never `0` used as a stand-in.
+
+**Current draft:** `emitrun.dispatch.v0.1-draft`
+
+- Schema: [`schemas/job-dispatch-v0.1-draft.schema.json`](schemas/job-dispatch-v0.1-draft.schema.json)
+- Example: [`examples/desk-cable-comb-dispatch-v0.1.json`](examples/desk-cable-comb-dispatch-v0.1.json) (single STL desk cable comb)
+
+**Superseded but accepted:** `emitrun.dispatch.v0-draft`
 
 - Schema: [`schemas/job-dispatch.schema.json`](schemas/job-dispatch.schema.json)
 - Example: [`examples/desk-cable-kit-dispatch.json`](examples/desk-cable-kit-dispatch.json) (hybrid 3D-printed + CNC 7-part desk cable-management kit)
@@ -121,7 +128,7 @@ A part passport records one produced part: design hash, revision, material, proc
 
 | Step | Document | Protocol id | Status |
 | --- | --- | --- | --- |
-| 1 | Job Dispatch | `emitrun.dispatch.v0-draft` | LIVE as an estimate document |
+| 1 | Job Dispatch | `emitrun.dispatch.v0.1-draft` (v0-draft superseded but accepted) | LIVE as an estimate document; v0.1 schema is DRAFT |
 | 2 | Swarm Split plan | `emitrun.swarm-split.v0-draft` | DRAFT |
 | 3 | Quorum Job Passport | `emitrun.quorum-passport.v0-draft` | DRAFT |
 | 4 | Royalty settlement | `emitrun.royalty-split.v0-draft` | DRAFT |
@@ -164,6 +171,7 @@ The current keyless pilot endpoints (`/api/agent/*` and `/mcp`) are an invite-on
 │   └── prompt.md                  # agent onboarding prompt
 ├── schemas/
 │   ├── job-dispatch.schema.json
+│   ├── job-dispatch-v0.1-draft.schema.json
 │   ├── swarm-split.schema.json
 │   ├── quorum-attestation.schema.json
 │   ├── royalty-split.schema.json
@@ -171,6 +179,7 @@ The current keyless pilot endpoints (`/api/agent/*` and `/mcp`) are an invite-on
 │   └── part-passport.schema.json
 └── examples/
     ├── desk-cable-kit-dispatch.json
+    ├── desk-cable-comb-dispatch-v0.1.json
     ├── desk-cable-kit-swarm-plan.json
     ├── quorum-passport.json
     ├── royalty-settlement.json
@@ -195,6 +204,7 @@ python - <<'PY'
 import json, jsonschema
 pairs = [
     ("schemas/job-dispatch.schema.json", "examples/desk-cable-kit-dispatch.json"),
+    ("schemas/job-dispatch-v0.1-draft.schema.json", "examples/desk-cable-comb-dispatch-v0.1.json"),
     ("schemas/swarm-split.schema.json", "examples/desk-cable-kit-swarm-plan.json"),
     ("schemas/quorum-attestation.schema.json", "examples/quorum-passport.json"),
     ("schemas/royalty-split.schema.json", "examples/royalty-settlement.json"),

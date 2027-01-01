@@ -74,6 +74,8 @@ When volume is unknown (STEP, or metadata-only files), estimate from format and 
 
 ## 5. Agent Dispatch JSON (draft schema)
 
+The current draft protocol id is `emitrun.dispatch.v0.1-draft` ([schema](../schemas/job-dispatch-v0.1-draft.schema.json)). Unknown values are `null`, never `0`. The earlier `emitrun.dispatch.v0-draft` document is superseded but still accepted. The sample below is the v0 shape.
+
 ```json
 {
   "protocol": "emitrun.dispatch.v0-draft",
@@ -102,7 +104,7 @@ When volume is unknown (STEP, or metadata-only files), estimate from format and 
 }
 ```
 
-Fields marked optional may be omitted when unknown. Keep `status` as `instant_estimate` until a live routing API exists.
+For v0.1-draft, unknown values are `null`, never `0`. For the superseded v0 document, fields marked optional may be omitted when unknown. Keep `status` as `instant_estimate` until a live routing API exists.
 
 ## 6. Client notes
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added DRAFT `emitrun.dispatch.v0.1-draft` JSON Schema and example for the instant-estimate payload. Unknown values are null, never 0. `emitrun.dispatch.v0-draft` is superseded but still accepted.
 - Reconciled supported files with the live site: STL, 3MF and STEP only, 25 MB per file. ZIP is excluded; OBJ is planned. Advanced in-browser inspection and mesh repair currently work for STL only.
 - Replaced the drone-gimbal examples with a low-risk desk cable-management kit, matching the Terms' prohibited list.
 - Marked LIVE vs DRAFT surfaces in the README and schema descriptions. The agent prepares a request; it does not dispatch production jobs.
