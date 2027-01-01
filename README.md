@@ -133,4 +133,4 @@ Makers, CNC shops, CAD designers and AI agent builders are welcome. See [CONTRIB
 - Agent setup: https://emitrun.com/agent-setup/prompt.md
 - LLM summary: https://emitrun.com/llms.txt
 - X: https://x.com/EmitRun
-- Email: helloemitrun@proton.me
+- Email: hello@emitrun.com

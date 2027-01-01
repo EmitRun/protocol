@@ -186,17 +186,13 @@
           "type": "integer",
           "minimum": 1
         },
-        "estimated_unit_cost_eur": {
-          "type": "array",
-          "items": {
-            "type": "number",
-            "minimum": 0
-          },
-          "minItems": 2,
-          "maxItems": 2,
-          "description": "[low, high] instant estimate in EUR."
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "default": "USD",
+          "description": "ISO 4217 currency code. Default USD."
         },
-        "estimated_maker_payout_eur": {
+        "estimated_unit_cost": {
           "type": "array",
           "items": {
             "type": "number",
@@ -204,7 +200,17 @@
           },
           "minItems": 2,
           "maxItems": 2,
-          "description": "[low, high] instant estimate in EUR."
+          "description": "[low, high] instant estimate in the plan currency."
+        },
+        "estimated_maker_payout": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[low, high] instant maker payout estimate in the plan currency."
         },
         "estimate_basis": {
           "enum": [

@@ -108,11 +108,12 @@
     "reason": "Seven printed structural and cable-management parts paired with one load-bearing machined aluminium motor mount.",
     "parallel_swarm_nodes": 4,
     "parts_per_node": 2,
-    "estimated_unit_cost_eur": [
+    "currency": "USD",
+    "estimated_unit_cost": [
       118,
       176
     ],
-    "estimated_maker_payout_eur": [
+    "estimated_maker_payout": [
       87,
       130
     ],
