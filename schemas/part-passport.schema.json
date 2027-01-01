@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://emitrun.com/schemas/part-passport.schema.json",
+  "title": "EmitRun Part Passport",
+  "description": "DRAFT. Records one produced part: design hash, revision, process, maker, inspection, buyer acceptance and history. A hash proves record integrity, not physical quality. Self-reported inspection and independently verified inspection must stay distinct. Not issued by the live site today.",
+  "type": "object",
+  "required": [
+    "passport_id",
+    "design_sha256",
+    "revision",
+    "material",
+    "process",
+    "maker_node_id",
+    "machine_id",
+    "produced_at",
+    "inspection",
+    "buyer_acceptance",
+    "history"
+  ],
+  "properties": {
+    "passport_id": {
+      "type": "string",
+      "pattern": "^ER-PART-[A-Z0-9-]{4,64}$",
+      "description": "Public part passport id, e.g. ER-PART-DESK-CABLE-P01."
+    },
+    "design_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256 of the design file. Proves which bytes were recorded, not that the physical part matches them."
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material": {
+      "type": "string",
+      "minLength": 1
+    },
+    "process": {
+      "enum": [
+        "fdm",
+        "msla",
+        "cnc",
+        "laser"
+      ]
+    },
+    "maker_node_id": {
+      "type": "string",
+      "pattern": "^node_[a-z0-9_]{1,32}$",
+      "description": "Pseudonymous maker node id."
+    },
+    "machine_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pseudonymous machine id. Not a serial number tied to a person."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp, e.g. 2026-12-24T10:15:00Z."
+    },
+    "inspection": {
+      "type": "object",
+      "required": [
+        "measurements",
+        "photos",
+        "self_reported"
+      ],
+      "properties": {
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "feature",
+              "nominal_mm",
+              "measured_mm",
+              "tool"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nominal_mm": {
+                "type": "number"
+              },
+              "measured_mm": {
+                "type": "number"
+              },
+              "tool": {
+                "type": "string",
+                "minLength": 1,
+                "description": "e.g. digital caliper, pin gauge."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of an inspection photo."
+          }
+        },
+        "self_reported": {
+          "type": "boolean",
+          "description": "True when the maker recorded the inspection. False when an independent party verified it."
+        },
+        "verified_by": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pseudonymous verifier id. Required when self_reported is false; omitted when self_reported is true."
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "self_reported": {
+                "const": false
+              }
+            },
+            "required": [
+              "self_reported"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_by"
+            ],
+            "properties": {
+              "verified_by": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "self_reported": {
+                "const": true
+              }
+            },
+            "required": [
+              "self_reported"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verified_by": false
+            }
+          }
+        }
+      ]
+    },
+    "buyer_acceptance": {
+      "type": "object",
+      "required": [
+        "accepted",
+        "at"
+      ],
+      "properties": {
+        "accepted": {
+          "type": "boolean"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "event",
+          "at"
+        ],
+        "properties": {
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

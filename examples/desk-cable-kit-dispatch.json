@@ -1,0 +1,131 @@
+{
+  "protocol": "emitrun.dispatch.v0-draft",
+  "status": "instant_estimate",
+  "job_id": "er_desk_cable_kit_7p",
+  "created_at": "2026-12-24T10:15:00Z",
+  "submitted_by": {
+    "agent": "claude",
+    "channel": "agent"
+  },
+  "source": {
+    "file_name": "desk-cable-management-kit.3mf",
+    "format": "3MF",
+    "size_bytes": 2148352,
+    "sha256": "d5602da0541872b478c571866dda619a3d9b868e6e65e88ee9345be230d8339e",
+    "parts": 7,
+    "triangles": 86420,
+    "estimated_volume_cm3": 72.8,
+    "bounding_box_mm": [
+      180,
+      42,
+      28
+    ]
+  },
+  "parts": [
+    {
+      "part_id": "p01",
+      "file_name": "cable-comb.stl",
+      "format": "STL",
+      "quantity": 1,
+      "process": "fdm_3d_print",
+      "material": "PETG",
+      "tolerance_mm": 0.2,
+      "sha256": "4ce86bd335dd8403cc00c37bafca7b694c397e2efae34685f0f34074bd3f3cc8"
+    },
+    {
+      "part_id": "p02",
+      "file_name": "under-desk-clip-set.3mf",
+      "format": "3MF",
+      "quantity": 4,
+      "process": "fdm_3d_print",
+      "material": "TPU 95A",
+      "tolerance_mm": 0.3,
+      "sha256": "2b3922759c5724bf63604d5c2e213058d1825897529ace543caadec87fce3602"
+    },
+    {
+      "part_id": "p03",
+      "file_name": "channel-left.stl",
+      "format": "STL",
+      "quantity": 1,
+      "process": "fdm_3d_print",
+      "material": "PETG",
+      "tolerance_mm": 0.2,
+      "sha256": "17e358afa775d7c81454e03fcc716317952a61666dd1501495c76904d25837c0"
+    },
+    {
+      "part_id": "p04",
+      "file_name": "channel-right.stl",
+      "format": "STL",
+      "quantity": 1,
+      "process": "fdm_3d_print",
+      "material": "PETG",
+      "tolerance_mm": 0.2,
+      "sha256": "87f08607fea23c04ec16f659a022e650f841a02494744ae0649f1c3c7c9987a1"
+    },
+    {
+      "part_id": "p05",
+      "file_name": "charger-strain-relief.stl",
+      "format": "STL",
+      "quantity": 1,
+      "process": "fdm_3d_print",
+      "material": "TPU 95A",
+      "tolerance_mm": 0.3,
+      "sha256": "5defa82b2fa76910666ff278b8be4184b542256282fcbb1a98bd0376b0699523"
+    },
+    {
+      "part_id": "p06",
+      "file_name": "headphone-hook.stl",
+      "format": "STL",
+      "quantity": 1,
+      "process": "fdm_3d_print",
+      "material": "PETG",
+      "tolerance_mm": 0.2,
+      "sha256": "26cb56f554f460398ed0e16005f608587b7c0ee726b38d35d6f59b7c27702ea4"
+    },
+    {
+      "part_id": "p07",
+      "file_name": "aluminium-mount-plate.step",
+      "format": "STEP",
+      "quantity": 1,
+      "process": "cnc_3_axis",
+      "material": "Aluminium 6061-T6",
+      "tolerance_mm": 0.1,
+      "sha256": "d56dd4c0d143821db873a1dc94969e0103da1b6e105c76d44f1f6eb3da3539d7"
+    }
+  ],
+  "plan": {
+    "process": "Hybrid 3D + CNC",
+    "reason": "Six printed desk cable-management parts paired with one non-structural aluminium under-desk mounting plate.",
+    "parallel_swarm_nodes": 4,
+    "parts_per_node": 2,
+    "currency": "USD",
+    "estimated_unit_cost": [
+      64,
+      98
+    ],
+    "estimated_maker_payout": [
+      47,
+      73
+    ],
+    "estimate_basis": "geometry"
+  },
+  "delivery": {
+    "region_hint": "buyer_local",
+    "max_distance_km": 25,
+    "handover": "pickup"
+  },
+  "verification": {
+    "method": "decentralized_quorum",
+    "passport": "hashed_job_evidence",
+    "quorum_size": 3,
+    "required_agreement": 2
+  },
+  "royalties": {
+    "mode": "automatic_value_chain_split",
+    "maker_nodes_pct_default": 74,
+    "designer_pct_default": 8,
+    "designer_id": "designer_4c1e",
+    "design_license": "CC-BY-4.0"
+  },
+  "note": "Instant estimate for a draft production plan. Not a binding quote, an order, or a production dispatch."
+}

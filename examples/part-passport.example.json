@@ -1,0 +1,53 @@
+{
+  "passport_id": "ER-PART-DESK-CABLE-P01",
+  "design_sha256": "4ce86bd335dd8403cc00c37bafca7b694c397e2efae34685f0f34074bd3f3cc8",
+  "revision": "A",
+  "material": "PETG",
+  "process": "fdm",
+  "maker_node_id": "node_printer_a",
+  "machine_id": "machine_p1s_a",
+  "produced_at": "2026-12-24T14:10:00Z",
+  "inspection": {
+    "measurements": [
+      {
+        "feature": "cable slot width",
+        "nominal_mm": 6.0,
+        "measured_mm": 6.08,
+        "tool": "digital caliper"
+      },
+      {
+        "feature": "overall length",
+        "nominal_mm": 120.0,
+        "measured_mm": 119.9,
+        "tool": "digital caliper"
+      }
+    ],
+    "photos": [
+      "https://emitrun.com/examples/passports/ER-PART-DESK-CABLE-P01/top.jpg",
+      "https://emitrun.com/examples/passports/ER-PART-DESK-CABLE-P01/caliper.jpg"
+    ],
+    "self_reported": false,
+    "verified_by": "verifier_7a2"
+  },
+  "buyer_acceptance": {
+    "accepted": true,
+    "at": "2026-12-25T09:30:00Z"
+  },
+  "history": [
+    {
+      "event": "produced",
+      "at": "2026-12-24T14:10:00Z",
+      "detail": "Printed on machine_p1s_a from design revision A."
+    },
+    {
+      "event": "inspected",
+      "at": "2026-12-24T16:05:00Z",
+      "detail": "Independent verifier recorded measurements and photos. Hash of the design file is unchanged."
+    },
+    {
+      "event": "buyer_accepted",
+      "at": "2026-12-25T09:30:00Z",
+      "detail": "Buyer accepted the part after pickup."
+    }
+  ]
+}

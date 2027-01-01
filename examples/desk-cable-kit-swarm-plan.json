@@ -1,0 +1,145 @@
+{
+  "protocol": "emitrun.swarm-split.v0-draft",
+  "job_id": "er_desk_cable_kit_7p",
+  "dispatch_ref": "examples/desk-cable-kit-dispatch.json",
+  "created_at": "2026-12-24T10:16:30Z",
+  "parts_total": 10,
+  "grouping_rules": [
+    "Group by machine type: printed parts to home 3D printers, machined parts to the CNC shop.",
+    "Group printed parts by material so no node swaps filament mid-job.",
+    "Balance machine minutes so all nodes finish at roughly the same time.",
+    "Keep the aluminium mounting plate on the CNC node."
+  ],
+  "nodes": [
+    {
+      "node_id": "node_printer_a",
+      "node_type": "home_3d_printer",
+      "process": "fdm_3d_print",
+      "machine": "FDM printer, 256 mm bed, 0.4 mm nozzle",
+      "materials": [
+        "PETG"
+      ],
+      "calibration": {
+        "record_sha256": "37430e5f0acdb90e21d466e1d0808a7e9e1c7149e78c92ec7b931814cffb44a8",
+        "verified_at": "2026-12-20T09:00:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p01",
+          "part_name": "cable-comb",
+          "quantity": 1,
+          "material": "PETG",
+          "estimated_machine_minutes": 55
+        },
+        {
+          "part_id": "p06",
+          "part_name": "headphone-hook",
+          "quantity": 1,
+          "material": "PETG",
+          "estimated_machine_minutes": 40
+        }
+      ],
+      "estimated_node_minutes": 95
+    },
+    {
+      "node_id": "node_printer_b",
+      "node_type": "home_3d_printer",
+      "process": "fdm_3d_print",
+      "machine": "FDM printer, 220 mm bed, 0.4 mm nozzle",
+      "materials": [
+        "PETG"
+      ],
+      "calibration": {
+        "record_sha256": "a0e486b1da5e71f16e51132d4e45237b038c8054a35a70a9912c438fe32a1174",
+        "verified_at": "2026-12-21T14:30:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p03",
+          "part_name": "channel-left",
+          "quantity": 1,
+          "material": "PETG",
+          "estimated_machine_minutes": 50
+        },
+        {
+          "part_id": "p04",
+          "part_name": "channel-right",
+          "quantity": 1,
+          "material": "PETG",
+          "estimated_machine_minutes": 50
+        }
+      ],
+      "estimated_node_minutes": 100
+    },
+    {
+      "node_id": "node_printer_c",
+      "node_type": "home_3d_printer",
+      "process": "fdm_3d_print",
+      "machine": "FDM printer, 256 mm bed, 0.6 mm nozzle",
+      "materials": [
+        "TPU 95A"
+      ],
+      "calibration": {
+        "record_sha256": "f5abcc3417068dbc13ff0be5c6b286c65b7b94b7dbb547b75e501370a26637c0",
+        "verified_at": "2026-12-22T08:10:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p02",
+          "part_name": "under-desk-clip-set",
+          "quantity": 4,
+          "material": "TPU 95A",
+          "estimated_machine_minutes": 48
+        },
+        {
+          "part_id": "p05",
+          "part_name": "charger-strain-relief",
+          "quantity": 1,
+          "material": "TPU 95A",
+          "estimated_machine_minutes": 35
+        }
+      ],
+      "estimated_node_minutes": 83
+    },
+    {
+      "node_id": "node_cnc_d",
+      "node_type": "small_cnc_shop",
+      "process": "cnc_3_axis",
+      "machine": "3-axis CNC mill, 400 x 300 mm travel",
+      "materials": [
+        "Aluminium 6061-T6"
+      ],
+      "calibration": {
+        "record_sha256": "84a894b68ae575470950f8ad5d4af24b48a1794e936d40d273997e1d39cefcb7",
+        "verified_at": "2026-12-19T11:45:00Z"
+      },
+      "assignments": [
+        {
+          "part_id": "p07",
+          "part_name": "aluminium-mount-plate",
+          "quantity": 1,
+          "material": "Aluminium 6061-T6",
+          "estimated_machine_minutes": 90
+        }
+      ],
+      "estimated_node_minutes": 90
+    }
+  ],
+  "handover": {
+    "meeting_point": "buyer_pickup",
+    "assembly_required": true,
+    "assembly_node_id": "node_printer_a",
+    "fit_checks": [
+      "Channel halves (p03, p04) seat on the aluminium mount plate (p07).",
+      "Under-desk clips (p02) snap onto the assembled channel.",
+      "Cable comb (p01) and headphone hook (p06) clear the charger strain relief (p05)."
+    ]
+  },
+  "schedule": {
+    "parallel_wall_clock_minutes": 100,
+    "sequential_total_minutes": 368,
+    "time_saved_pct": 72.8,
+    "note": "Draft estimate of machine time only; excludes shipping and handover. Swarm splitting is not live."
+  },
+  "note": "DRAFT 4-node parallel split: 3 home 3D printers + 1 small 3-axis CNC mill. Not a live production dispatch."
+}

@@ -2,7 +2,9 @@
 
 **Protocol version 0.1 (draft), 31 December 2026**
 
-This document describes how replacement-part requests work in the EmitRun early-access pilot. Any implementation can follow it. The four document standards in the [README](README.md) remain a draft for later production flows; parallel swarm splitting, quorum verification and automatic royalty settlement are not active in the pilot. A pilot request is an unpaid expression of interest: it does not place an order, print anything or take payment, and every request gets a human feasibility review.
+This document describes how replacement-part requests work in the EmitRun early-access pilot. Any implementation can follow it. The four document standards in the [README](README.md) remain a draft for later production flows; parallel swarm splitting, quorum verification and automatic royalty settlement are not active in the pilot. A pilot request is an unpaid expression of interest: it does not place a paid order or take payment. Nearby makers may be alerted about a request; the team confirms the match. An agent prepares a request. It does not dispatch production jobs.
+
+Site intake accepts STL, 3MF and STEP only: one file, up to 25 MB per file. ZIP is excluded. OBJ is planned for a later version. Advanced in-browser inspection and mesh repair currently work for STL only. Default currency is USD. The platform fee is a percentage; no fee number is published.
 
 ## 1. Request lifecycle
 
@@ -116,6 +118,7 @@ Photo, voice, typed search, web requests and agent requests are checked before m
 | `gas` | Gas valves, regulators, hoses and burners |
 | `heat` | Heating elements and coils, parts exposed to high heat or flame |
 | `vehicle` | Brakes, steering, seat belts and airbags |
+| `aerospace` | Safety-critical aerospace, aviation or drone parts |
 | `child` | Child restraints, cots and other child-safety items |
 | `medical` | Medical devices and equipment |
 | `climbing` | Climbing, lifting and load-bearing safety gear |
@@ -127,7 +130,9 @@ Each input field is checked separately. If an input is clearly not a broken hous
 
 ## 7. MCP tools
 
-Endpoint: `https://emitrun.com/mcp`. It accepts JSON-RPC 2.0 over HTTP POST and requires no API key. Batches are not supported; a request may be up to 8 KB. Successful results are returned as JSON text and as `structuredContent`. Errors return `ok: false` and `error` with `isError: true`.
+**LIVE.** Endpoint: `https://emitrun.com/mcp`. It accepts JSON-RPC 2.0 over HTTP POST and requires no API key. Discovery: https://emitrun.com/.well-known/mcp.json. Live tools: `search_parts`, `get_estimate`, `search_printers`, `request_part`, `check_request_status`, `cancel_request`. Batches are not supported. Successful results are returned as JSON text and as `structuredContent`. Errors return `ok: false` and `error` with `isError: true`.
+
+These tools search, estimate, request and report status. They do not dispatch production jobs.
 
 ### `search_parts` (read only)
 
@@ -138,6 +143,14 @@ Input:
 | `q` | No | What is broken or needed, in plain words (up to 200 characters used). |
 
 Output: `ok`, `query`, `count`, `matches`, `all_parts_url`, `hint`, `pilot`. Each match contains `slug`, `name`, `summary`, `page_url`, `what_to_send`, `model_search_url`, `models` (title, designer, licence, source, URL and whether commercial use is allowed) and `request_url`.
+
+### `get_estimate` (read only)
+
+Returns an illustrative USD estimate. The maker confirms the final price. Estimates are not binding quotes.
+
+### `search_printers` (read only)
+
+Lists or searches the public printer catalog (FDM and resin). This is catalog lookup, not live maker-capability discovery.
 
 ### `request_part`
 
@@ -168,6 +181,10 @@ Input:
 | `reference` | Yes | The reference returned when the request was sent. |
 
 Output: `ok`, `reference`, `status` (one of the values in section 1), `updated_at`, `next_steps`, `pilot`. It returns no contact details and none of the request contents.
+
+### `cancel_request`
+
+Cancels an existing request by its reference so nearby makers are no longer asked to take it.
 
 The `pilot` object in responses states that this is an invite-only unpaid pilot: `paid` and `order_placed` are both `false`.
 

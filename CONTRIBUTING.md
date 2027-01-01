@@ -20,8 +20,9 @@ Thanks for helping build an open way to turn 3D files into real parts, made near
 ## Ground rules
 
 - **Privacy first:** never put personal names, addresses, emails, phone numbers or other identifying details in issues, examples, schemas or commits. Use pseudonymous ids.
-- **Rights:** only share designs you own or are licensed to share. No weapons or illegal items.
-- **Honesty:** label costs and timing as estimates. Do not describe the protocol as placing orders or taking payments while it is in early access.
+- **Rights:** only share designs you own or are licensed to share. No weapons, illegal items, drone or other safety-critical parts, or any other part on the [prohibited list](https://emitrun.com/terms).
+- **Honesty:** label costs and timing as estimates. Default currency is USD. Do not describe the protocol as dispatching production jobs or taking payments while it is in early access.
+- **Files:** examples and schemas accept STL, 3MF and STEP only. Do not add ZIP as a supported intake format. OBJ is planned, not supported.
 - **Be kind and constructive.** Plain English is preferred over jargon.
 
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).

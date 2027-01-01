@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://emitrun.com/schemas/royalty-split.schema.json",
   "title": "EmitRun Value-Chain Royalty Split",
-  "description": "Draft v0 settlement that splits an accepted job's payment across maker nodes, the original designer, quorum verifiers and other contributors. Shares must total 100%.",
+  "description": "DRAFT. Settlement that splits an accepted job's payment across maker nodes, the original designer, quorum verifiers and other contributors. Shares must total 100%. Default currency is USD. Automatic royalty settlement and payouts are not live. The live platform fee is a percentage; no fee number is published.",
   "type": "object",
   "required": [
     "protocol",
@@ -30,7 +30,9 @@
     },
     "currency": {
       "type": "string",
-      "pattern": "^[A-Z]{3}$"
+      "pattern": "^[A-Z]{3}$",
+      "default": "USD",
+      "description": "ISO 4217 currency code. Default USD."
     },
     "gross_amount": {
       "type": "number",

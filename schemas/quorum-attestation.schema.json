@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://emitrun.com/schemas/quorum-attestation.schema.json",
   "title": "EmitRun Quorum Job Passport",
-  "description": "Draft v0 tamper-evident Job Passport: independent peer verifiers hash part photos, measurements and calibration records; the kit is accepted only when the quorum agrees.",
+  "description": "DRAFT. Tamper-evident Job Passport: independent peer verifiers hash part photos, measurements and calibration records; the kit is accepted only when the quorum agrees. A hash proves record integrity, not physical quality. Quorum attestation is not active in the pilot.",
   "type": "object",
   "required": [
     "protocol",
